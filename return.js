@@ -1,6 +1,8 @@
 "use strict";
 // Hands a sign-in reply to the app on this PC. Nothing is stored, and nothing is sent anywhere else.
 (function () {
+  // Each page names its own app link, so a test reply can never reach the real account.
+  const scheme = document.currentScript.dataset.scheme;
   const query = new URLSearchParams(window.location.search);
   // Take the one-time code out of the address bar and the browser history straight away.
   window.history.replaceState(null, "", window.location.pathname);
@@ -13,7 +15,7 @@
     return;
   }
 
-  const link = "buyerassistant-sandbox://signin?" +
+  const link = scheme + "://signin?" +
     passed.map((name) => name + "=" + encodeURIComponent(query.get(name))).join("&");
   const open = document.getElementById("open");
   open.href = link;
