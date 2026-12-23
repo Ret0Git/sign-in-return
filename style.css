@@ -1,0 +1,5 @@
+:root { color-scheme: light dark; }
+body { font: 1rem/1.6 system-ui, sans-serif; margin: 0; padding: 2rem; }
+main { max-width: 34rem; margin: 10vh auto 0; }
+h1 { font-size: 1.4rem; }
+a:not([hidden]) { display: inline-block; padding: .6rem 1rem; border: 2px solid; border-radius: .4rem; }
